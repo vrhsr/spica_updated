@@ -12,7 +12,7 @@ export const allSlides: Slide[] = [
   { id: 'slide-2', number: 2, url: 'https://res.cloudinary.com/daxtfjb3u/image/upload/v1719586111/02_ACEDORA_olo5se.jpg', medicineName: 'ACEDORA' },
   { id: 'slide-3', number: 3, url: 'https://res.cloudinary.com/daxtfjb3u/image/upload/v1719586111/03_AMIGLAND-10_tlvmgp.jpg', medicineName: 'AMIGLAND-10' },
   { id: 'slide-4', number: 4, url: 'https://res.cloudinary.com/daxtfjb3u/image/upload/v1719586111/04_AMIGLAND-C_n5fl8m.jpg', medicineName: 'AMIGLAND-C' },
-  { id: 'slide-5', number: 5, url: 'https://res.cloudinary.com/daxtfjb3u/image/upload/v1719586111/05_AURIUM-AP_xkafpq.jpg', medicineName: 'AURIUM-AP' },
+  // { id: 'slide-5', number: 5, url: 'https://res.cloudinary.com/daxtfjb3u/image/upload/v1719586111/05_AURIUM-AP_xkafpq.jpg', medicineName: 'AURIUM-AP' },
   { id: 'slide-6', number: 6, url: 'https://res.cloudinary.com/daxtfjb3u/image/upload/v1719586111/06_BROSILENTUS_jkpc5v.jpg', medicineName: 'BROSILENTUS' },
   { id: 'slide-7', number: 7, url: 'https://res.cloudinary.com/daxtfjb3u/image/upload/v1719586111/07_BROLINCTUS-LS_gbqpwl.jpg', medicineName: 'BROLINCTUS-LS' },
   { id: 'slide-8', number: 8, url: 'https://res.cloudinary.com/daxtfjb3u/image/upload/v1719586111/08_CALCISURE-TAB-SYP_abh094.jpg', medicineName: 'CALCISURE-TAB-SYP' },
