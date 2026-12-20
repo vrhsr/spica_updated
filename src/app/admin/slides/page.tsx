@@ -208,7 +208,7 @@ export default function SlidesPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 font-headline"><ShieldQuestion /> Permission Denied</CardTitle>
           <CardContent className="pt-4 px-0">
-            <p>You do not have the necessary permissions to view this page. Please contact the system administrator.</p>
+            <p>This page is restricted to administrators and project managers. Please contact the system administrator if you believe this is an error.</p>
           </CardContent>
         </CardHeader>
       </Card>
