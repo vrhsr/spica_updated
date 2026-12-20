@@ -77,11 +77,10 @@ service cloud.firestore {
 
     // Rules for the 'slides' collection
     match /slides/{slideId} {
-       // Any authenticated user can read the master slides.
       allow get, list: if request.auth != null;
-      // Only the admin can modify the master slide library — Project
-      // Managers no longer have Slides Library access.
-      allow write: if isAdmin();
+      // Admins and Project Managers can add slides; only admins can remove them.
+      allow create, update: if isAdminOrManager();
+      allow delete: if isAdmin();
     }
 
     // Rules for the 'doctors' collection
