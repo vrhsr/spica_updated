@@ -6,8 +6,11 @@ import { adminAuth, adminFirestore } from '@/lib/firebaseAdmin';
 import { allSlides, CUSTOM_SLIDE_START } from '@/lib/slides';
 
 /**
- * Slides Library management (admin only): add a slide (image + name) and
+ * Slides Library management: add a slide (image + name) and
  * delete a slide that was added this way. Built-in slides can't be removed.
+ *
+ * Admins can add and delete; Project Managers can add only.
+ * Deletion requires the admin role.
  *
  * A route handler rather than a server action: server actions have a ~1MB
  * request-body cap, which a slide image can exceed. The page downsizes images
@@ -29,7 +32,7 @@ async function requireAdmin(request: NextRequest): Promise<string | NextResponse
   if (!token) return json({ error: 'Not signed in.' }, 401);
   try {
     const decoded = await adminAuth.verifyIdToken(token);
-    if (decoded.role !== 'admin') return json({ error: 'Only the admin can manage the Slides Library.' }, 403);
+    if (decoded.role !== 'admin' && decoded.role !== 'manager') return json({ error: 'Only the admin can manage the Slides Library.' }, 403);
     return decoded.uid;
   } catch {
     return json({ error: 'Your session has expired. Please sign in again.' }, 401);
@@ -156,8 +159,14 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
-  const adminUid = await requireAdmin(request);
-  if (adminUid instanceof NextResponse) return adminUid;
+  const token = request.headers.get('authorization')?.replace(/^Bearer\s+/i, '');
+  if (!token) return json({ error: 'Not signed in.' }, 401);
+  try {
+    const decoded = await adminAuth.verifyIdToken(token);
+    if (decoded.role !== 'admin') return json({ error: 'Only the admin can remove slides.' }, 403);
+  } catch {
+    return json({ error: 'Your session has expired. Please sign in again.' }, 401);
+  }
 
   const id = request.nextUrl.searchParams.get('id') ?? '';
   if (!/^slide-\d{3,}$/.test(id)) return json({ error: 'Invalid slide.' }, 400);

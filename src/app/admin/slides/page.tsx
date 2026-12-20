@@ -202,7 +202,7 @@ export default function SlidesPage() {
     }
   };
 
-  if (role !== 'admin') {
+  if (role !== 'admin' && role !== 'manager') {
     return (
       <Card className="shadow-sm">
         <CardHeader>
@@ -259,7 +259,7 @@ export default function SlidesPage() {
                     {slide.number}
                   </div>
 
-                  {isCustom && (
+                  {isCustom && role === 'admin' && (
                     <button
                       type="button"
                       onClick={() => askDelete(slide)}

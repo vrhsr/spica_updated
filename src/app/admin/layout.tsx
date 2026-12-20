@@ -76,9 +76,10 @@ function SidebarNavMenu({ pathname, pendingCount, role }: { pathname: string; pe
     }
   };
 
-  // Users & Roles and Slides Library are admin-only — Project Managers no
-  // longer manage accounts or the master slide library.
-  const adminOnlyHrefs = ['/admin/users', '/admin/slides'];
+  // Users & Roles is admin-only — Project Managers no longer manage accounts.
+  // Slides Library is visible to both admin and manager (managers can add
+  // slides; deletion remains admin-only).
+  const adminOnlyHrefs = ["/admin/users"];
   const visibleNavItems = navItems.filter((item) => !adminOnlyHrefs.includes(item.href) || role === 'admin');
 
   return (
